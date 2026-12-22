@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synergy.example/schemas/macro_credit_funding_envelope.schema.json",
+  "title": "SYNERGY Macro Credit Funding Envelope V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "as_of",
+    "assessment_mode",
+    "currency",
+    "amount_unit",
+    "policy_version",
+    "source_refs",
+    "financial_os_snapshot_id",
+    "monetization_diagnostics",
+    "macro_indicators",
+    "gates",
+    "aggregate",
+    "allocations",
+    "decision_status",
+    "policy_authorization_status",
+    "policy_authorization_ref",
+    "financial_os_review_required",
+    "execution_authority",
+    "monetary_issuance_permitted",
+    "accounting_recognition"
+  ],
+  "properties": {
+    "schema_version": {"const": "macro-credit-funding-envelope/v1"},
+    "assessment_id": {"type": "string", "minLength": 1},
+    "as_of": {"type": "string", "minLength": 1},
+    "assessment_mode": {"enum": ["OBSERVED", "SCENARIO"]},
+    "currency": {"type": "string", "minLength": 3, "maxLength": 3},
+    "amount_unit": {"type": "string", "minLength": 1},
+    "policy_version": {"type": "string", "minLength": 1},
+    "source_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "financial_os_snapshot_id": {"type": "string", "minLength": 1},
+    "monetization_diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nominal_gdp",
+        "m2_stock",
+        "credit_stock",
+        "m2_to_gdp_ratio",
+        "credit_to_gdp_ratio",
+        "target_m2_to_gdp_ratio",
+        "m2_gap_to_reference",
+        "reference_gap_is_diagnostic_only"
+      ],
+      "properties": {
+        "nominal_gdp": {"type": "number", "exclusiveMinimum": 0},
+        "m2_stock": {"type": "number", "minimum": 0},
+        "credit_stock": {"type": "number", "minimum": 0},
+        "m2_to_gdp_ratio": {"type": "number", "minimum": 0},
+        "credit_to_gdp_ratio": {"type": "number", "minimum": 0},
+        "target_m2_to_gdp_ratio": {"type": ["number", "null"], "minimum": 0},
+        "m2_gap_to_reference": {"type": ["number", "null"], "minimum": 0},
+        "reference_gap_is_diagnostic_only": {"const": true}
+      }
+    },
+    "macro_indicators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_inflation_rate",
+        "core_inflation_ceiling",
+        "food_inflation_rate",
+        "food_inflation_ceiling",
+        "fx_stress_index",
+        "fx_stress_ceiling",
+        "liquidity_buffer_months",
+        "minimum_liquidity_buffer_months"
+      ],
+      "properties": {
+        "core_inflation_rate": {"type": "number"},
+        "core_inflation_ceiling": {"type": "number"},
+        "food_inflation_rate": {"type": "number"},
+        "food_inflation_ceiling": {"type": "number"},
+        "fx_stress_index": {"type": "number", "minimum": 0},
+        "fx_stress_ceiling": {"type": "number", "minimum": 0},
+        "liquidity_buffer_months": {"type": "number", "minimum": 0},
+        "minimum_liquidity_buffer_months": {"type": "number", "minimum": 0}
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_and_food_inflation",
+        "fx_stress",
+        "liquidity_buffer",
+        "evidence_complete_and_fresh",
+        "legal_route_cleared"
+      ],
+      "properties": {
+        "core_and_food_inflation": {"type": "boolean"},
+        "fx_stress": {"type": "boolean"},
+        "liquidity_buffer": {"type": "boolean"},
+        "evidence_complete_and_fresh": {"type": "boolean"},
+        "legal_route_cleared": {"type": "boolean"}
+      }
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligible_financing_demand",
+        "committed_funding",
+        "accessible_uncommitted_supply",
+        "unfunded_credit_gap",
+        "candidate_envelope_before_aggregate_caps",
+        "policy_total_ceiling",
+        "financial_os_aggregate_capacity",
+        "proposed_funding_envelope",
+        "unfunded_gap_after_proposal"
+      ],
+      "properties": {
+        "eligible_financing_demand": {"type": "number", "minimum": 0},
+        "committed_funding": {"type": "number", "minimum": 0},
+        "accessible_uncommitted_supply": {"type": "number", "minimum": 0},
+        "unfunded_credit_gap": {"type": "number", "minimum": 0},
+        "candidate_envelope_before_aggregate_caps": {"type": "number", "minimum": 0},
+        "policy_total_ceiling": {"type": "number", "minimum": 0},
+        "financial_os_aggregate_capacity": {"type": "number", "minimum": 0},
+        "proposed_funding_envelope": {"type": "number", "minimum": 0},
+        "unfunded_gap_after_proposal": {"type": "number", "minimum": 0}
+      }
+    },
+    "allocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "country",
+          "sector",
+          "term_months",
+          "project_ids",
+          "eligible_financing_demand",
+          "committed_funding",
+          "accessible_uncommitted_supply",
+          "unfunded_credit_gap",
+          "physical_absorption_cap",
+          "financial_os_bucket_cap",
+          "policy_bucket_cap",
+          "proposed_funding_envelope",
+          "unfunded_gap_after_proposal",
+          "binding_constraints",
+          "evidence_refs"
+        ],
+        "properties": {
+          "country": {"type": "string", "minLength": 2},
+          "sector": {"type": "string", "minLength": 1},
+          "term_months": {"type": "integer", "minimum": 1},
+          "project_ids": {"type": "array", "items": {"type": "string"}},
+          "eligible_financing_demand": {"type": "number", "minimum": 0},
+          "committed_funding": {"type": "number", "minimum": 0},
+          "accessible_uncommitted_supply": {"type": "number", "minimum": 0},
+          "unfunded_credit_gap": {"type": "number", "minimum": 0},
+          "physical_absorption_cap": {"type": "number", "minimum": 0},
+          "financial_os_bucket_cap": {"type": "number", "minimum": 0},
+          "policy_bucket_cap": {"type": "number", "minimum": 0},
+          "proposed_funding_envelope": {"type": "number", "minimum": 0},
+          "unfunded_gap_after_proposal": {"type": "number", "minimum": 0},
+          "binding_constraints": {"type": "array", "items": {"type": "string"}},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "decision_status": {
+      "enum": [
+        "BLOCKED_BY_MACRO_GATES",
+        "SCENARIO_ONLY",
+        "REQUIRES_AUTHORIZATION",
+        "READY_FOR_FINANCIAL_OS_REVIEW"
+      ]
+    },
+    "policy_authorization_status": {"enum": ["SCENARIO", "DRAFT", "APPROVED"]},
+    "policy_authorization_ref": {"type": ["string", "null"]},
+    "financial_os_review_required": {"const": true},
+    "execution_authority": {"const": "NONE"},
+    "monetary_issuance_permitted": {"const": false},
+    "accounting_recognition": {"const": "NONE"}
+  }
+}
