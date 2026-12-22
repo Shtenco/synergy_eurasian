@@ -83,6 +83,9 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
     mode = payload.get("assessment_mode")
     if mode not in {"OBSERVED", "SCENARIO"}:
         raise ValueError("assessment_mode must be OBSERVED or SCENARIO")
+    data_classification = payload.get("data_classification")
+    if data_classification not in {"MODEL_ASSUMPTION", "EXTERNAL_FACT", "MIXED"}:
+        raise ValueError("data_classification must be MODEL_ASSUMPTION, EXTERNAL_FACT, or MIXED")
     currency = _text(payload.get("currency"), "currency").upper()
     amount_unit = _text(payload.get("amount_unit"), "amount_unit")
     policy_version = _text(payload.get("policy_version"), "policy_version")
@@ -286,6 +289,7 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
         "assessment_id": assessment_id,
         "as_of": as_of,
         "assessment_mode": mode,
+        "data_classification": data_classification,
         "currency": currency,
         "amount_unit": amount_unit,
         "policy_version": policy_version,
