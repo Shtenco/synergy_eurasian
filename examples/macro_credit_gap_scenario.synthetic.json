@@ -1,0 +1,67 @@
+{
+  "schema_version": "macro-credit-bridge/v1",
+  "assessment_id": "synthetic-kz-credit-gap-001",
+  "as_of": "2026-12-22T00:00:00+05:00",
+  "assessment_mode": "SCENARIO",
+  "currency": "KZT",
+  "amount_unit": "billion KZT",
+  "policy_version": "MODEL_ASSUMPTION-1",
+  "data_classification": "MODEL_ASSUMPTION",
+  "source_refs": [
+    "synthetic:macro-inputs-v1",
+    "synthetic:policy-inputs-v1"
+  ],
+  "macro": {
+    "nominal_gdp": 1000.0,
+    "m2_stock": 520.0,
+    "credit_stock": 450.0,
+    "target_m2_to_gdp_ratio": 0.55,
+    "core_inflation_rate": 0.08,
+    "core_inflation_ceiling": 0.10,
+    "food_inflation_rate": 0.09,
+    "food_inflation_ceiling": 0.12,
+    "fx_stress_index": 0.25,
+    "fx_stress_ceiling": 0.40,
+    "liquidity_buffer_months": 4.0,
+    "minimum_liquidity_buffer_months": 3.0
+  },
+  "policy": {
+    "total_incremental_credit_cap": 2.7,
+    "authorization_status": "SCENARIO",
+    "authorization_ref": null,
+    "legal_route_cleared": true,
+    "evidence_freshness_pass": true
+  },
+  "financial_os": {
+    "aggregate_available_capacity": 2.5,
+    "snapshot_id": "synthetic-financial-os-snapshot-001"
+  },
+  "buckets": [
+    {
+      "country": "KZ",
+      "sector": "Grid",
+      "term_months": 60,
+      "project_ids": ["synthetic-project-kz-grid-001"],
+      "evidence_refs": ["synthetic:project-kz-grid-001"],
+      "eligible_financing_demand": 5.0,
+      "committed_funding": 1.5,
+      "accessible_uncommitted_supply": 0.5,
+      "verified_physical_absorption_capacity": 2.2,
+      "financial_os_bucket_capacity": 1.4,
+      "policy_bucket_ceiling": 1.8
+    },
+    {
+      "country": "KZ",
+      "sector": "FoodProcessing",
+      "term_months": 24,
+      "project_ids": ["synthetic-project-kz-food-001"],
+      "evidence_refs": ["synthetic:project-kz-food-001"],
+      "eligible_financing_demand": 4.0,
+      "committed_funding": 0.5,
+      "accessible_uncommitted_supply": 0.5,
+      "verified_physical_absorption_capacity": 2.5,
+      "financial_os_bucket_capacity": 1.6,
+      "policy_bucket_ceiling": 1.8
+    }
+  ]
+}
