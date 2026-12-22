@@ -200,7 +200,6 @@ def assemble_macro_credit_input(feed: dict[str, Any]) -> dict[str, Any]:
             {
                 "country": country,
                 "sector": sector,
-                "currency": bucket_currency,
                 "term_months": term_months,
                 "request_ids": sorted(set(group["request_ids"])),
                 "project_ids": sorted(set(group["project_ids"])),
