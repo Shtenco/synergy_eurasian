@@ -520,5 +520,6 @@ for name, report in reports.items():
 Исследовательский модуль [Macro Credit Gap Bridge](docs/46_MACRO_CREDIT_GAP_BRIDGE.md) сводит финансирование по стране, сектору и сроку с физической способностью освоить средства, лимитами Financial OS и макроэкономическими стоп-гейтами. Он рассчитывает диагностический M2/ВВП и кредитный разрыв, формирует только предложение для рассмотрения и не имеет полномочий одобрять кредит, выпускать деньги или выполнять расчёты.
 
 - [Исполняемый расчёт](src/macro_credit_gap_bridge.py)
+- [Схема входных данных](interfaces/macro_credit_gap_input.schema.json)
 - [Схема выходного конверта](interfaces/macro_credit_funding_envelope.schema.json)
 - [Синтетический пример, все числа — MODEL_ASSUMPTION](examples/macro_credit_gap_scenario.synthetic.json)
