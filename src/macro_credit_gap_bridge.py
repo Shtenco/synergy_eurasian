@@ -356,6 +356,17 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def calculate(payload: dict[str, Any]) -> dict[str, Any]:
+    """Accept either a normalized project feed or a pre-aggregated assessment."""
+    if isinstance(payload, dict) and payload.get("schema_version") == "macro-credit-feed/v1":
+        try:
+            from .macro_credit_feed_v1 import assemble_macro_credit_input
+        except ImportError:
+            from macro_credit_feed_v1 import assemble_macro_credit_input
+        payload = assemble_macro_credit_input(payload)
+    return assess(payload)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build a non-binding, evidence-aware macro credit-gap envelope."
@@ -365,7 +376,7 @@ def main() -> None:
     args = parser.parse_args()
 
     payload = json.loads(args.input.read_text(encoding="utf-8"))
-    result = assess(payload)
+    result = calculate(payload)
     rendered = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:
         args.output.write_text(rendered + "\n", encoding="utf-8")
