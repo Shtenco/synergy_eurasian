@@ -12,6 +12,13 @@
 
 Модуль не трактует низкое отношение M2/ВВП как автоматическое основание для выпуска денег. Оно показывается как отдельный диагностический показатель. Решение о финансировании строится по подтверждённому спросу на кредит и проектным, финансовым и макроэкономическим ограничениям.
 
+### Теоретическая основа
+
+- [Synergistic Economics, Volume V](https://github.com/Shtenco/synergistic_economics/blob/main/research/VOLUME_V_EXECUTABLE_ECONOMIC_MODEL.md) задаёт кредитные, финансовые и физические ограничения и требует сопоставимых сценариев.
+- [Synergistic Economics, Volume XI](https://github.com/Shtenco/synergistic_economics/blob/main/research/VOLUME_XI_MONETARY_CREDIT_AND_SETTLEMENT_ARCHITECTURE.md) разделяет эмиссию, кредит, ликвидность, расчёты и реальные ресурсы.
+
+Вход сохраняет классификацию чисел как MODEL_ASSUMPTION, EXTERNAL_FACT или MIXED.
+
 ## Что соединяется
 
 ~~~text
