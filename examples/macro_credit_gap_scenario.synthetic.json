@@ -12,18 +12,18 @@
     "synthetic:policy-inputs-v1"
   ],
   "macro": {
-    "nominal_gdp": 1000.0,
-    "m2_stock": 520.0,
-    "credit_stock": 450.0,
+    "nominal_gdp": 1000,
+    "m2_stock": 520,
+    "credit_stock": 450,
     "target_m2_to_gdp_ratio": 0.55,
     "core_inflation_rate": 0.08,
-    "core_inflation_ceiling": 0.10,
+    "core_inflation_ceiling": 0.1,
     "food_inflation_rate": 0.09,
     "food_inflation_ceiling": 0.12,
     "fx_stress_index": 0.25,
-    "fx_stress_ceiling": 0.40,
-    "liquidity_buffer_months": 4.0,
-    "minimum_liquidity_buffer_months": 3.0
+    "fx_stress_ceiling": 0.4,
+    "liquidity_buffer_months": 4,
+    "minimum_liquidity_buffer_months": 3
   },
   "policy": {
     "total_incremental_credit_cap": 2.7,
@@ -41,27 +41,47 @@
       "country": "KZ",
       "sector": "Grid",
       "term_months": 60,
-      "project_ids": ["synthetic-project-kz-grid-001"],
-      "evidence_refs": ["synthetic:project-kz-grid-001"],
-      "eligible_financing_demand": 5.0,
+      "project_ids": [
+        "synthetic-project-kz-grid-001"
+      ],
+      "evidence_refs": [
+        "synthetic:project-kz-grid-001"
+      ],
+      "eligible_financing_demand": 5,
       "committed_funding": 1.5,
       "accessible_uncommitted_supply": 0.5,
       "verified_physical_absorption_capacity": 2.2,
       "financial_os_bucket_capacity": 1.4,
-      "policy_bucket_ceiling": 1.8
+      "policy_bucket_ceiling": 1.8,
+      "request_ids": [
+        "synthetic-credit-request-synthetic-project-kz-grid-001"
+      ],
+      "beneficiary_ids": [
+        "synthetic-project-kz-grid-001"
+      ]
     },
     {
       "country": "KZ",
       "sector": "FoodProcessing",
       "term_months": 24,
-      "project_ids": ["synthetic-project-kz-food-001"],
-      "evidence_refs": ["synthetic:project-kz-food-001"],
-      "eligible_financing_demand": 4.0,
+      "project_ids": [
+        "synthetic-project-kz-food-001"
+      ],
+      "evidence_refs": [
+        "synthetic:project-kz-food-001"
+      ],
+      "eligible_financing_demand": 4,
       "committed_funding": 0.5,
       "accessible_uncommitted_supply": 0.5,
       "verified_physical_absorption_capacity": 2.5,
       "financial_os_bucket_capacity": 1.6,
-      "policy_bucket_ceiling": 1.8
+      "policy_bucket_ceiling": 1.8,
+      "request_ids": [
+        "synthetic-credit-request-synthetic-project-kz-food-001"
+      ],
+      "beneficiary_ids": [
+        "synthetic-project-kz-food-001"
+      ]
     }
   ]
 }
