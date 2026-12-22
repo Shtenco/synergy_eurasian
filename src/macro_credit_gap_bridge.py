@@ -173,6 +173,10 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
             f"{path}.eligible_financing_demand",
             minimum=0,
         )
+        if demand > 0 and (not request_ids or not beneficiary_ids):
+            raise ValueError(
+                f"{path} requires request_ids and beneficiary_ids for positive demand"
+            )
         committed = _number(
             bucket.get("committed_funding"), f"{path}.committed_funding", minimum=0
         )
