@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://synergy.example/schemas/macro_credit_feed.schema.json",
+  "title": "SYNERGY Macro Credit Request Feed V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assessment", "requests", "bucket_limits"],
+  "properties": {
+    "schema_version": {"const": "macro-credit-feed/v1"},
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "assessment_id", "as_of", "assessment_mode",
+        "currency", "amount_unit", "policy_version", "data_classification",
+        "source_refs", "macro", "policy", "financial_os"
+      ],
+      "properties": {
+        "schema_version": {"const": "macro-credit-bridge/v1"},
+        "assessment_id": {"type": "string", "minLength": 1},
+        "as_of": {"type": "string", "minLength": 1},
+        "assessment_mode": {"enum": ["OBSERVED", "SCENARIO"]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "amount_unit": {"type": "string", "minLength": 1},
+        "policy_version": {"type": "string", "minLength": 1},
+        "data_classification": {"enum": ["MODEL_ASSUMPTION", "EXTERNAL_FACT", "MIXED"]},
+        "source_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "macro": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nominal_gdp", "m2_stock", "credit_stock", "target_m2_to_gdp_ratio",
+            "core_inflation_rate", "core_inflation_ceiling",
+            "food_inflation_rate", "food_inflation_ceiling",
+            "fx_stress_index", "fx_stress_ceiling",
+            "liquidity_buffer_months", "minimum_liquidity_buffer_months"
+          ],
+          "properties": {
+            "nominal_gdp": {"type": "number", "exclusiveMinimum": 0},
+            "m2_stock": {"type": "number", "minimum": 0},
+            "credit_stock": {"type": "number", "minimum": 0},
+            "target_m2_to_gdp_ratio": {"type": ["number", "null"], "minimum": 0},
+            "core_inflation_rate": {"type": "number"},
+            "core_inflation_ceiling": {"type": "number"},
+            "food_inflation_rate": {"type": "number"},
+            "food_inflation_ceiling": {"type": "number"},
+            "fx_stress_index": {"type": "number", "minimum": 0},
+            "fx_stress_ceiling": {"type": "number", "minimum": 0},
+            "liquidity_buffer_months": {"type": "number", "minimum": 0},
+            "minimum_liquidity_buffer_months": {"type": "number", "minimum": 0}
+          }
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total_incremental_credit_cap", "authorization_status",
+            "authorization_ref", "legal_route_cleared", "evidence_freshness_pass"
+          ],
+          "properties": {
+            "total_incremental_credit_cap": {"type": "number", "minimum": 0},
+            "authorization_status": {"enum": ["SCENARIO", "DRAFT", "APPROVED"]},
+            "authorization_ref": {"type": ["string", "null"]},
+            "legal_route_cleared": {"type": "boolean"},
+            "evidence_freshness_pass": {"type": "boolean"}
+          }
+        },
+        "financial_os": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["aggregate_available_capacity", "snapshot_id"],
+          "properties": {
+            "aggregate_available_capacity": {"type": "number", "minimum": 0},
+            "snapshot_id": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "requests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id", "subject_type", "subject_id", "country", "sector",
+          "currency", "term_months", "eligibility_status",
+          "requested_credit_amount", "committed_credit_amount", "evidence_refs"
+        ],
+        "properties": {
+          "request_id": {"type": "string", "minLength": 1},
+          "subject_type": {"enum": ["PROJECT", "ENTERPRISE", "COOPERATIVE"]},
+          "subject_id": {"type": "string", "minLength": 1},
+          "country": {"type": "string", "minLength": 2},
+          "sector": {"type": "string", "minLength": 1},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "term_months": {"type": "integer", "minimum": 1},
+          "eligibility_status": {
+            "enum": ["ELIGIBLE", "UNDERWRITTEN", "COMMITTED", "SCENARIO", "REJECTED", "CANCELLED"]
+          },
+          "requested_credit_amount": {"type": "number", "minimum": 0},
+          "committed_credit_amount": {"type": "number", "minimum": 0},
+          "evidence_refs": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "bucket_limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "country", "sector", "currency", "term_months",
+          "accessible_uncommitted_supply", "verified_physical_absorption_capacity",
+          "financial_os_bucket_capacity", "policy_bucket_ceiling", "evidence_refs"
+        ],
+        "properties": {
+          "country": {"type": "string", "minLength": 2},
+          "sector": {"type": "string", "minLength": 1},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "term_months": {"type": "integer", "minimum": 1},
+          "accessible_uncommitted_supply": {"type": "number", "minimum": 0},
+          "verified_physical_absorption_capacity": {"type": "number", "minimum": 0},
+          "financial_os_bucket_capacity": {"type": "number", "minimum": 0},
+          "policy_bucket_ceiling": {"type": "number", "minimum": 0},
+          "evidence_refs": {
+            "type": "array", "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}
