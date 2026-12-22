@@ -189,6 +189,14 @@ total_envelope =
 
 ## Реализация
 
-Исполняемый расчёт находится в [src/macro_credit_gap_bridge.py](../src/macro_credit_gap_bridge.py). Пример сценарного ввода: [macro_credit_gap_scenario.synthetic.json](../examples/macro_credit_gap_scenario.synthetic.json).
+Единый исполняемый вход находится в [src/macro_credit_gap_bridge.py](../src/macro_credit_gap_bridge.py). Он принимает как уже агрегированный assessment, так и нормализованный project feed: для feed сборщик [src/macro_credit_feed_v1.py](../src/macro_credit_feed_v1.py) группирует заявки по корзинам, после чего тот же расчёт строит envelope.
 
-Следующий этап после объединения интерфейсов — подключить наблюдаемые банковские и проектные данные, согласовать единицы и временные периоды, задать независимые источники порогов, затем сравнить результаты с базовыми сценариями на истории и holdout-периоде. До такого сравнения модуль остаётся исследовательским и не доказывает, что увеличение кредитования снизит инфляцию или повысит выпуск.
+Пример синтетического feed: [macro_credit_feed.synthetic.json](../examples/macro_credit_feed.synthetic.json). Запуск расчёта из корня репозитория:
+
+~~~bash
+python src/macro_credit_gap_bridge.py examples/macro_credit_feed.synthetic.json --output /tmp/macro-credit-envelope.json
+~~~
+
+Схемы входа и результата: [macro_credit_feed.schema.json](../interfaces/macro_credit_feed.schema.json), [macro_credit_gap_input.schema.json](../interfaces/macro_credit_gap_input.schema.json) и [macro_credit_funding_envelope.schema.json](../interfaces/macro_credit_funding_envelope.schema.json).
+
+Дальнейшая интеграция — подключить наблюдаемые банковские и проектные данные, согласовать временные периоды, цены и обслуживание долга, задать независимые источники порогов и проверить расчёт на истории и holdout-периоде. Financial OS должен принимать только envelope, совпадающий с актуальным каноническим снимком, и выполнить собственный андеррайтинг. До такой калибровки модуль остаётся исследовательским и не доказывает, что увеличение кредитования снизит инфляцию или повысит выпуск.
