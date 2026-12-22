@@ -163,6 +163,10 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
         seen.add(key)
 
         project_ids = _text_list(bucket.get("project_ids"), f"{path}.project_ids")
+        request_ids = _text_list(bucket.get("request_ids", []), f"{path}.request_ids")
+        beneficiary_ids = _text_list(
+            bucket.get("beneficiary_ids", []), f"{path}.beneficiary_ids"
+        )
         evidence_refs = _text_list(bucket.get("evidence_refs"), f"{path}.evidence_refs")
         demand = _number(
             bucket.get("eligible_financing_demand"),
@@ -209,6 +213,8 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
                 "sector": sector,
                 "term_months": term_raw,
                 "project_ids": project_ids,
+                "request_ids": request_ids,
+                "beneficiary_ids": beneficiary_ids,
                 "evidence_refs": evidence_refs,
                 "eligible_financing_demand": demand,
                 "committed_funding": committed,
@@ -256,6 +262,8 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
                 "sector": item["sector"],
                 "term_months": item["term_months"],
                 "project_ids": item["project_ids"],
+                "request_ids": item["request_ids"],
+                "beneficiary_ids": item["beneficiary_ids"],
                 "eligible_financing_demand": _money(item["eligible_financing_demand"]),
                 "committed_funding": _money(item["committed_funding"]),
                 "accessible_uncommitted_supply": _money(item["accessible_uncommitted_supply"]),
