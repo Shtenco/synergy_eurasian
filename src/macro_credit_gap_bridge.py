@@ -180,6 +180,8 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
         committed = _number(
             bucket.get("committed_funding"), f"{path}.committed_funding", minimum=0
         )
+        if committed > demand:
+            raise ValueError(f"{path}.committed_funding exceeds eligible demand")
         accessible = _number(
             bucket.get("accessible_uncommitted_supply"),
             f"{path}.accessible_uncommitted_supply",
