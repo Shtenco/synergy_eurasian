@@ -361,9 +361,9 @@ def assess(payload: dict[str, Any]) -> dict[str, Any]:
 def calculate(payload: dict[str, Any]) -> dict[str, Any]:
     """Accept either a normalized project feed or a pre-aggregated assessment."""
     if isinstance(payload, dict) and payload.get("schema_version") == "macro-credit-feed/v1":
-        try:
+        if __package__:
             from .macro_credit_feed_v1 import assemble_macro_credit_input
-        except ImportError:
+        else:
             from macro_credit_feed_v1 import assemble_macro_credit_input
         payload = assemble_macro_credit_input(payload)
     return assess(payload)
