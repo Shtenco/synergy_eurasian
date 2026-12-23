@@ -373,7 +373,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Build a non-binding, evidence-aware macro credit-gap envelope."
     )
-    parser.add_argument("input", type=Path, help="Assessment JSON input")
+    parser.add_argument(
+        "input",
+        type=Path,
+        help="Normalized project credit feed or pre-aggregated assessment JSON",
+    )
     parser.add_argument("--output", type=Path, help="Write JSON output to this path")
     args = parser.parse_args()
 
